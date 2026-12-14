@@ -1,4 +1,4 @@
-name: Build and deploy Baithi to hosting
+name: Deploy ASP.NET Baithi to Somee
 
 on:
   push:
@@ -9,16 +9,16 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup .NET 8
+      - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
-      - name: Publish
-        run: dotnet publish Baithi.csproj -c Release -o ./publish
+      - name: Publish Baithi
+        run: dotnet publish -c Release -o ./publish
 
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -27,3 +27,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./publish/
+          server-dir: www.khanhhoangontap2026.somee.com/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
